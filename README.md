@@ -2,6 +2,42 @@
 REF : ระบบบัญชีเงินเดือน
 
 
-Version
-<img width="1706" height="859" alt="image" src="https://github.com/user-attachments/assets/1a23395d-08d1-4c29-b9df-5499cd4430dd" />
-<img width="1847" height="794" alt="image" src="https://github.com/user-attachments/assets/86727c9b-808e-4a11-b3a5-eb458699794b" />
+--------------------------------------------------*********************************************--------------------------------------------------
+
+
+**T-XXXXXX_1.00**  (22 ส.ค. 2568)
++ ดึงข้อมูล โดยใช้ เครื่องมือ Power Query จากไฟล์ " ระบบบัญชีเงินเดือน " และ ใช้วิธีการ Setting
+
+
+REF
+<img width="1489" height="719" alt="image" src="https://github.com/user-attachments/assets/86d2ba77-0128-41a6-8c38-e9719efe9bbd" />
+<img width="1722" height="873" alt="image" src="https://github.com/user-attachments/assets/bdf72519-65b9-4026-8600-5224533369d0" />
+
+
+
+เงื่อนไขการตั้งค่าที่ สำคัญ
+1. ดึงข้อมูล จากหน้า 1 ถึง 37 แล้วเลือก Transform Data
+2. Remove Top Rows > 11
+3. Keep First Rows > 37
+4. Remove Other Columns ฬ เลือก เฉพาะ Column Data เท่านั้น 
+5. Expanded Data > เลือก Column 19, 20, 21, ...., 27 และ 29, 30 (Column 28 ไม่ต้องเอามา)
+   - เป็นข้อมูล ในส่วนของการเก็บข้อมูล ในเรื่องของ ประสิทธิภาพการทำงาน ของพนักงานคนนั้นๆ ทั้ง 37 คน ตั้งแต่ เดือน 1 ถึง เดือน 12 
+6. Remove Alternate Rows > 1 / 1 /30
+7. Remove Alternate Rows 1 > 14 / 17 / 13
+8. Remove Alternate Rows 2 > 1 / 1 /12
+9. Query Property > Refresh Data when Opening the File
+10. สร้าง Header และ Freeze Panes
+
+(Remove Alternate Rows > จัดทำ เพื่อให้ สามารถ ลบข้อมูล บางส่วนที่ไม่ต้องการ ให้แสดงใน ตารางออกไป เพื่อ ประโยชน์ขั้นขีดสุด ของการทำ Filters)
+
+
+ตัวอย่างการแสดงผล เช่น ...
+- Filter เดือน + Filter มาทำงานจริง (มากไปน้อย) เพื่อแสดงให้เห็น ว่า พนักงานคนใด มาทำงานได้มากที่สุด ไม่ขาดงาน
+- Filter (ทั้งปี) + Filter สาย (มากไปน้อย) เพื่อแสดงให้เห็น ว่า พนักงานคนใด มาสายมากที่สุดทั้งปี 
+
+
+
+--------------------------------------------------*********************************************--------------------------------------------------
+
+
+มี Plan ที่จะให้แสดงทุก ระบบ (Version X) ใน 1 WorkBook !!!
