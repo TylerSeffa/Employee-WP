@@ -17,7 +17,7 @@ REF
 
 เงื่อนไขการตั้งค่าที่ สำคัญ
 1. ดึงข้อมูล จากหน้า 1 ถึง 37 แล้วเลือก Transform Data
-2. Remove Top Rows > 11
+2. Remove Top Rows > 8
 3. Keep First Rows > 37
 4. Remove Other Columns ฬ เลือก เฉพาะ Column Data เท่านั้น 
 5. Expanded Data > เลือก Column 19, 20, 21, ...., 27 และ 29, 30 (Column 28 ไม่ต้องเอามา)
